@@ -1,0 +1,185 @@
+2026-03-08 11:48:32,502 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-08 11:48:32,502 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-08 11:49:30,005 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 11:49:30] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 11:52:41,756 - fraud_detection - WARNING - FRAUD DETECTION - Hash: 1070321014... | Score: 0.9299999999999999 | Risk: High | Reasons: ['High IP reuse detected', 'IP reused 3 previous time(s)', 'Connected to Low risk account via IP', 'Connected to Medium risk account via IP', 'Connected to High risk account via IP', 'Device/IP links multiple identities']
+2026-03-08 11:52:41,763 - fraud_detection - INFO - REGISTRATION - Hash: 1070321014... | Risk: High
+2026-03-08 11:52:41,763 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 11:52:41] "POST /register HTTP/1.1" 200 -
+2026-03-08 12:07:44,565 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-08 12:07:44,565 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-08 12:16:25,822 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:16:25] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 12:23:17,208 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:23:17] "OPTIONS /register HTTP/1.1" 200 -
+2026-03-08 12:23:17,333 - fraud_detection - INFO - VALIDATION FAILED - Field: duplicate_identity | Error: Identity already exists
+2026-03-08 12:23:17,333 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:23:17] "[31m[1mPOST /register HTTP/1.1[0m" 400 -
+2026-03-08 12:24:11,411 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:24:11] "OPTIONS /register HTTP/1.1" 200 -
+2026-03-08 12:24:11,590 - fraud_detection - INFO - VALIDATION FAILED - Field: duplicate_identity | Error: Identity already exists
+2026-03-08 12:24:11,590 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:24:11] "[31m[1mPOST /register HTTP/1.1[0m" 400 -
+2026-03-08 12:24:18,788 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:24:18] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-08 12:24:43,506 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:24:43] "[31m[1mGET /register HTTP/1.1[0m" 405 -
+2026-03-08 12:26:38,569 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:26:38] "OPTIONS /register HTTP/1.1" 200 -
+2026-03-08 12:26:38,726 - fraud_detection - INFO - REGISTRATION - Hash: 40d57f9b5b... | Risk: Low
+2026-03-08 12:26:38,726 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:26:38] "POST /register HTTP/1.1" 200 -
+2026-03-08 12:29:24,328 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:29:24] "[33mHEAD /.aws/ HTTP/1.1[0m" 404 -
+2026-03-08 12:29:24,415 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:29:24] "[33mHEAD /.ada/ HTTP/1.1[0m" 404 -
+2026-03-08 12:29:24,432 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:29:24] "[33mHEAD /.ssh/ HTTP/1.1[0m" 404 -
+2026-03-08 12:29:24,518 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:29:24] "[33mHEAD /.midway/ HTTP/1.1[0m" 404 -
+2026-03-08 12:32:46,006 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.2.23:5000
+2026-03-08 12:32:46,006 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-08 12:32:46,008 - werkzeug - INFO -  * Restarting with stat
+2026-03-08 12:32:49,284 - werkzeug - WARNING -  * Debugger is active!
+2026-03-08 12:32:49,438 - werkzeug - INFO -  * Debugger PIN: 891-306-092
+2026-03-08 12:34:11,744 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:34:11] "OPTIONS /register HTTP/1.1" 200 -
+2026-03-08 12:34:11,910 - fraud_detection - WARNING - FRAUD DETECTION - Hash: 562ffaff32... | Score: 0.342 | Risk: Medium | Reasons: []
+2026-03-08 12:34:11,916 - fraud_detection - INFO - REGISTRATION - Hash: 562ffaff32... | Risk: Medium
+2026-03-08 12:34:11,919 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:34:11] "POST /register HTTP/1.1" 200 -
+2026-03-08 12:34:56,070 - werkzeug - INFO -  * Detected change in '/workspaces/AI-Powered-Synthetic-Identity-Fraud-Detection-with-Tamper-Resistant-Identity-Registry/backend/routes/auth_routes.py', reloading
+2026-03-08 12:34:56,406 - werkzeug - INFO -  * Restarting with stat
+2026-03-08 12:34:59,590 - werkzeug - WARNING -  * Debugger is active!
+2026-03-08 12:34:59,591 - werkzeug - INFO -  * Debugger PIN: 891-306-092
+2026-03-08 12:35:07,152 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ("t\x9a¬\x93>±\x16\x0f]i}\x84[+µ\x00\x00\x84\x003\x009\x005\x00/À,À0\x00£\x00\x9fÌ©Ì¨ÌªÀ¯À\xadÀ£À\x9fÀ+À/\x00¢\x00\x9eÀ®À¬À¢À\x9eÀ$À(\x00k\x00jÀsÀw\x00Ä\x00ÃÀ#À'\x00g\x00@ÀrÀv\x00¾\x00½À")
+2026-03-08 12:35:07,152 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x01\x00÷\x01\x00\x00ó\x03\x03\x08¤Ö\x18·\x0f6¨\x10w\x1e,\x87äôp\x1et\x9a¬\x93>±\x16\x0f]i}\x84[+µ\x00\x00\x84\x003\x009\x005\x00/À,À0\x00£\x00\x9fÌ©Ì¨ÌªÀ¯À­À£À\x9fÀ+À/\x00¢\x00\x9eÀ®À¬À¢À\x9eÀ$À(\x00k\x00jÀsÀw\x00Ä\x00ÃÀ#À'\x00g\x00@ÀrÀv\x00¾\x00½À[0m" 400 -
+2026-03-08 12:35:07,217 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[33mHEAD / HTTP/1.1[0m" 404 -
+2026-03-08 12:35:07,218 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,218 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('ÿj\x9d¾Æbï½òªtFr\x00\x00')
+2026-03-08 12:35:07,218 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,218 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,218 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,219 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x03\x00\x8c\x01\x00\x00\x88\x03\x03i­lû\x1a²¦\x8fREÛÉJ~\x1a¸?Zú÷y\x1f¥õaª\x94y=V8¡\x00\x00\x1a\x13\x05\x13\x04\x13\x01\x13\x02\x13\x03À´Àµ\x00Ç\x00ÆÀ²À°À³À±\x01\x00\x00E\x00+\x00\x03\x02\x03\x04\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,219 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x01\x00W\x01\x00\x00S\x03\x03i­lûCç\x8eD\x853zæÑZi7ï!\x0dÿj\x9d¾Æbï½òªtFr\x00\x00[0m" 400 -
+2026-03-08 12:35:07,219 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x02\x00Ã\x01\x00\x00¿\x03\x02i­lû\x9e}\\ìÝ2þ\x80F\x12lH\x1füh\x9e×´\x9b!½Ép\x1c1âMb\x00\x00\x80\x00\x1d\x00\x1cþÿþþ\x00c\x00e\x00\x11\x00r\x00\x13\x00s\x002\x00@\x00¢\x00t\x008\x00j\x00£ÀBÀVÀCÀW\x00D\x00½À\x80\x00\x87\x00ÃÀ\x81\x00\x12\x00f\x00\x99\x00\x8f\x00\x90\x00²À¦\x00ª\x00\x91\x00³À§\x00«ÀfÀlÀgÀmÀ\x96À\x90À\x97À\x91Ì­\x00-\x00´\x00µ\x00\x8e\x00\x14\x00w\x00\x16\x00x\x003\x00gÀ\x9eÀ¢\x00\x9e\x00y\x009\x00k\x01\x00\x00\x16\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,220 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x03\x00ã\x01\x00\x00ß\x03\x03i­lûÐA(Ô\x97¹DØQ7Þ,÷E¦\x0945D¯\x94MõÜ1N?Ý\x00\x00\x80\x00\x1d\x00\x1cþÿþþ\x00c\x00e\x00\x11\x00r\x00\x13\x00s\x002\x00@\x00¢\x00t\x008\x00j\x00£ÀBÀVÀCÀW\x00D\x00½À\x80\x00\x87\x00ÃÀ\x81\x00\x12\x00f\x00\x99\x00\x8f\x00\x90\x00²À¦\x00ª\x00\x91\x00³À§\x00«ÀfÀlÀgÀmÀ\x96À\x90À\x97À\x91Ì­\x00-\x00´\x00µ\x00\x8e\x00\x14\x00w\x00\x16\x00x\x003\x00gÀ\x9eÀ¢\x00\x9e\x00y\x009\x00k\x01\x00\x006\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,220 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x01\x00Ã\x01\x00\x00¿\x03\x01i­lû¾t\x09¤å\x1aÆ\x1cêú[c%¨=ë\x91{õ«ÓÊp\x9f·\x8fo\x0d\x00\x00\x80\x00\x1d\x00\x1cþÿþþ\x00c\x00e\x00\x11\x00r\x00\x13\x00s\x002\x00@\x00¢\x00t\x008\x00j\x00£ÀBÀVÀCÀW\x00D\x00½À\x80\x00\x87\x00ÃÀ\x81\x00\x12\x00f\x00\x99\x00\x8f\x00\x90\x00²À¦\x00ª\x00\x91\x00³À§\x00«ÀfÀlÀgÀmÀ\x96À\x90À\x97À\x91Ì­\x00-\x00´\x00µ\x00\x8e\x00\x14\x00w\x00\x16\x00x\x003\x00gÀ\x9eÀ¢\x00\x9e\x00y\x009\x00k\x01\x00\x00\x16\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,332 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,334 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x03\x00ã\x01\x00\x00ß\x03\x03i­lû-ñ?ÖÆ\x12®\x8eZäâ\\º\x19P\x85|5°oX2_$ðâ¢c\x00\x00\x80À\x9fÀ£\x00\x9fÀDÀRÀEÀS\x00E\x00¾À|\x00\x88\x00ÄÀ}ÌªÌ\x15\x00\x15\x00\x9a\x00\x0b\x00\x0d\x000\x00>\x00¤\x006\x00h\x00¥À>ÀXÀ?ÀY\x00B\x00»À\x82\x00\x85\x00ÁÀ\x83\x00\x0c\x00\x97\x00\x0e\x00\x10\x001\x00?\x00 \x007\x00i\x00¡À@ÀTÀAÀU\x00C\x00¼À~\x00\x86\x00ÂÀ\x7f\x00\x0f\x00\x98\x00\x19\x00\x17\x00\x1b\x004\x00l\x00¦\x00:\x01\x00\x006\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,333 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,337 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x02\x00Ã\x01\x00\x00¿\x03\x02i­lû¬\x00{\x00}\x9dÄeãrºü¨vÉªÜ»*\x88\x8aQ3f¤\x87ú\x1f\x00\x00\x80À\x9fÀ£\x00\x9fÀDÀRÀEÀS\x00E\x00¾À|\x00\x88\x00ÄÀ}ÌªÌ\x15\x00\x15\x00\x9a\x00\x0b\x00\x0d\x000\x00>\x00¤\x006\x00h\x00¥À>ÀXÀ?ÀY\x00B\x00»À\x82\x00\x85\x00ÁÀ\x83\x00\x0c\x00\x97\x00\x0e\x00\x10\x001\x00?\x00 \x007\x00i\x00¡À@ÀTÀAÀU\x00C\x00¼À~\x00\x86\x00ÂÀ\x7f\x00\x0f\x00\x98\x00\x19\x00\x17\x00\x1b\x004\x00l\x00¦\x00:\x01\x00\x00\x16\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,333 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,333 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00/\x00')
+2026-03-08 12:35:07,339 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x01\x00Ã\x01\x00\x00¿\x03\x01i­lûp´F(\x8at9ÎÂÎ\x01¢C3j\x0d\x18A\x833c@\x9cï§n³\x91\x00\x00\x80À\x9fÀ£\x00\x9fÀDÀRÀEÀS\x00E\x00¾À|\x00\x88\x00ÄÀ}ÌªÌ\x15\x00\x15\x00\x9a\x00\x0b\x00\x0d\x000\x00>\x00¤\x006\x00h\x00¥À>ÀXÀ?ÀY\x00B\x00»À\x82\x00\x85\x00ÁÀ\x83\x00\x0c\x00\x97\x00\x0e\x00\x10\x001\x00?\x00 \x007\x00i\x00¡À@ÀTÀAÀU\x00C\x00¼À~\x00\x86\x00ÂÀ\x7f\x00\x0f\x00\x98\x00\x19\x00\x17\x00\x1b\x004\x00l\x00¦\x00:\x01\x00\x00\x16\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,339 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x00\x00i\x01\x00\x00e\x03\x03U\x1c§ärandom1random2random3random4\x00\x00\x0c\x00/\x00[0m" 400 -
+2026-03-08 12:35:07,395 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[33mGET / HTTP/1.1[0m" 404 -
+2026-03-08 12:35:07,510 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('À#À¬À®À+À')
+2026-03-08 12:35:07,510 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x02\x00Ã\x01\x00\x00¿\x03\x02i­lû'M]A\x1f{²Ô%Ôw·õEÁYÔ0à¢2Ýv\x7fXÆ\x99ç\x00\x00\x80\x00m\x00§ÀFÀZÀGÀ[\x00F\x00¿À\x84\x00\x89\x00ÅÀ\x85\x00\x1a\x00\x18\x00\x9bÀ²À°À³À±À\x08À\x09À#À¬À®À+À[0m" 400 -
+2026-03-08 12:35:07,511 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('À#À¬À®À+À')
+2026-03-08 12:35:07,513 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x03\x00ã\x01\x00\x00ß\x03\x03i­lûZ\x05\x94<È\x09`\x81t5\x03T9rÓSSz\x9dwMc@ò\x0eÀZ»\x00\x00\x80\x00m\x00§ÀFÀZÀGÀ[\x00F\x00¿À\x84\x00\x89\x00ÅÀ\x85\x00\x1a\x00\x18\x00\x9bÀ²À°À³À±À\x08À\x09À#À¬À®À+À[0m" 400 -
+2026-03-08 12:35:07,513 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('À#À¬À®À+À')
+2026-03-08 12:35:07,518 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x01\x00Ã\x01\x00\x00¿\x03\x01i­lûr»\x9cª\x8c\x05Ý§3ÖHî\x88òó¼ï?FØÆì+\x1c))\x0d£\x00\x00\x80\x00m\x00§ÀFÀZÀGÀ[\x00F\x00¿À\x84\x00\x89\x00ÅÀ\x85\x00\x1a\x00\x18\x00\x9bÀ²À°À³À±À\x08À\x09À#À¬À®À+À[0m" 400 -
+2026-03-08 12:35:07,659 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,659 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x02\x00Ã\x01\x00\x00¿\x03\x02i­lû\x1a\\\x87\x03\x19$ó×Ñ»}²g[\x9d\x0c¢r\x07¤\x12]\x0e§\x1e\x89\x8dº\x00\x00\x80À\x14À(À0ÀLÀ`ÀMÀaÀvÀ\x8aÀwÀ\x8bÌ¨Ì\x13À\x10À\x11À\x03\x00JÀ\x04\x00KÀ%À-À\x05\x00LÀ&À.ÀJÀ^ÀKÀ_ÀtÀ\x88ÀuÀ\x89\x00IÀ\x01\x00GÀ\x02\x00H\x00N\x00MÀ\x0dÀ\x0eÀ)À1À\x0fÀ*À2ÀNÀbÀOÀcÀxÀ\x8cÀyÀ\x8dÀ\x0bÀ\x0c\x00[\x00\\\x00WÀ\x17\x00ZÀ\x18À\x19\x01\x00\x00\x16\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,660 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,660 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,661 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x01\x00Ã\x01\x00\x00¿\x03\x01i­lû\x08\x15m¥§äúëz·c\x83\x091×5¯ñùjé\x93ë×ÀÔ\x93«\x00\x00\x80À\x14À(À0ÀLÀ`ÀMÀaÀvÀ\x8aÀwÀ\x8bÌ¨Ì\x13À\x10À\x11À\x03\x00JÀ\x04\x00KÀ%À-À\x05\x00LÀ&À.ÀJÀ^ÀKÀ_ÀtÀ\x88ÀuÀ\x89\x00IÀ\x01\x00GÀ\x02\x00H\x00N\x00MÀ\x0dÀ\x0eÀ)À1À\x0fÀ*À2ÀNÀbÀOÀcÀxÀ\x8cÀyÀ\x8dÀ\x0bÀ\x0c\x00[\x00\\\x00WÀ\x17\x00ZÀ\x18À\x19\x01\x00\x00\x16\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,661 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x03\x00ã\x01\x00\x00ß\x03\x03i­lû\x8bè\x81TíÀ¨\x0b\x09QFÇ¬\x04§\x1c\x83\x09F\x1b³Æ¾\x1ci©â}\x00\x00\x80À\x14À(À0ÀLÀ`ÀMÀaÀvÀ\x8aÀwÀ\x8bÌ¨Ì\x13À\x10À\x11À\x03\x00JÀ\x04\x00KÀ%À-À\x05\x00LÀ&À.ÀJÀ^ÀKÀ_ÀtÀ\x88ÀuÀ\x89\x00IÀ\x01\x00GÀ\x02\x00H\x00N\x00MÀ\x0dÀ\x0eÀ)À1À\x0fÀ*À2ÀNÀbÀOÀcÀxÀ\x8cÀyÀ\x8dÀ\x0bÀ\x0c\x00[\x00\\\x00WÀ\x17\x00ZÀ\x18À\x19\x01\x00\x006\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,807 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,808 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,808 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2026-03-08 12:35:07,808 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x02\x00Ã\x01\x00\x00¿\x03\x02i­lû·%8Æ¬âi£Ä!ê?\x90~\x8dçRî\x92ø¿­î\\+\x06µ\x9f\x00\x00\x80\x00YÀ\x15À\x16\x00X\x00O\x00R\x00Q\x00P\x00S\x00V\x00U\x00T\x00\x81\x00\x83\x00\x80\x00\x82\x00)\x00&\x00*\x00'\x00+\x00(\x00#\x00\x1f\x00"\x00\x1e\x00%\x00!\x00$\x00 \x00\x00ÀªÀ«\x00\x8b\x00\x8c\x00®À¤À¨\x00¨\x00\x8d\x00¯À¥À©\x00©ÀdÀjÀeÀkÀ\x94À\x8eÀ\x95À\x8fÌ«\x00,\x00°\x00±\x00\x8a\x00b\x00a\x00`\x00d\x00\x08\x00\x06\x00\x03\x01\x00\x00\x16\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,808 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x03\x00ã\x01\x00\x00ß\x03\x03i­lû\x91\x9b\x0f\x9a¬\x04¡6h\x0f\x1a¡ù\x0d\x84\x8d§mU\x10\x150z\\5a\x12£\x00\x00\x80\x00YÀ\x15À\x16\x00X\x00O\x00R\x00Q\x00P\x00S\x00V\x00U\x00T\x00\x81\x00\x83\x00\x80\x00\x82\x00)\x00&\x00*\x00'\x00+\x00(\x00#\x00\x1f\x00"\x00\x1e\x00%\x00!\x00$\x00 \x00\x00ÀªÀ«\x00\x8b\x00\x8c\x00®À¤À¨\x00¨\x00\x8d\x00¯À¥À©\x00©ÀdÀjÀeÀkÀ\x94À\x8eÀ\x95À\x8fÌ«\x00,\x00°\x00±\x00\x8a\x00b\x00a\x00`\x00d\x00\x08\x00\x06\x00\x03\x01\x00\x006\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,809 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x01\x00Ã\x01\x00\x00¿\x03\x01i­lû\x1b\x0dåýÓe]\x96Vì\\´ÉÖ©½U¢O¹Ý\x15ºH\x8c§è\x14\x00\x00\x80\x00YÀ\x15À\x16\x00X\x00O\x00R\x00Q\x00P\x00S\x00V\x00U\x00T\x00\x81\x00\x83\x00\x80\x00\x82\x00)\x00&\x00*\x00'\x00+\x00(\x00#\x00\x1f\x00"\x00\x1e\x00%\x00!\x00$\x00 \x00\x00ÀªÀ«\x00\x8b\x00\x8c\x00®À¤À¨\x00¨\x00\x8d\x00¯À¥À©\x00©ÀdÀjÀeÀkÀ\x94À\x8eÀ\x95À\x8fÌ«\x00,\x00°\x00±\x00\x8a\x00b\x00a\x00`\x00d\x00\x08\x00\x06\x00\x03\x01\x00\x00\x16\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2026-03-08 12:35:07,955 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad HTTP/0.9 request type ('\x16\x03\x02\x00½\x01\x00\x00¹\x03\x02i\xadlûú»5Dh¾¹\x1a\x83\x8a×¼5\x97«·Z´b_N6')
+2026-03-08 12:35:07,956 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request version ('§F"\x8aÖ\x92\x89\x08ª^r\x00\x00z\x00\x93\x00\x94\x00¶\x00¬\x00\x95\x00·\x00\xadÀhÀnÀiÀoÀ\x98À\x92À\x99À\x93Ì®\x00.\x00¸\x00¹\x00\x92\x00|\x00')
+2026-03-08 12:35:07,956 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x03\x00Ý\x01\x00\x00Ù\x03\x03i­lû\x96\x07-\x09çp\x16\x98¢\x0e\x16×\x08Ä\x9e7\x1d§F"\x8aÖ\x92\x89\x08ª^r\x00\x00z\x00\x93\x00\x94\x00¶\x00¬\x00\x95\x00·\x00­ÀhÀnÀiÀoÀ\x98À\x92À\x99À\x93Ì®\x00.\x00¸\x00¹\x00\x92\x00|\x00[0m" 400 -
+2026-03-08 12:35:07,956 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:07] code 400, message Bad request syntax ('\x16\x03\x01\x00½\x01\x00\x00¹\x03\x01i\xadlû4Ì\x947n×\x90=È)\x89V¾0\x9743Í>VÚQO¹¢P×\x8e\x00\x00z\x00\x93\x00\x94\x00¶\x00¬\x00\x95\x00·\x00\xadÀhÀnÀiÀoÀ\x98À\x92À\x99À\x93Ì®\x00.\x00¸\x00¹\x00\x92\x00|\x00')
+2026-03-08 12:35:07,956 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x02\x00½\x01\x00\x00¹\x03\x02i­lûú»5Dh¾¹\x1a\x83\x8a×¼5\x97«·Z´b_N6\x09\x13M\x00ª%\x00\x00z\x00\x93\x00\x94\x00¶\x00¬\x00\x95\x00·\x00­ÀhÀnÀiÀoÀ\x98À\x92À\x99À\x93Ì®\x00.\x00¸\x00¹\x00\x92\x00|\x00[0m" 400 -
+2026-03-08 12:35:07,957 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:07] "[31m[1m\x16\x03\x01\x00½\x01\x00\x00¹\x03\x01i­lû4Ì\x947n×\x90=È)\x89V¾0\x9743Í>VÚQO¹¢P×\x8e\x00\x00z\x00\x93\x00\x94\x00¶\x00¬\x00\x95\x00·\x00­ÀhÀnÀiÀoÀ\x98À\x92À\x99À\x93Ì®\x00.\x00¸\x00¹\x00\x92\x00|\x00[0m" 400 -
+2026-03-08 12:35:12,319 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:12] code 400, message Bad request version ('þÿþþ\x00c\x00e\x00\x11\x00r\x00\x13\x00s\x002\x00@\x00¢\x00t\x008\x00j\x00£ÀBÀVÀCÀW\x00D\x00½À\x80\x00\x87\x00ÃÀ\x81\x00\x12\x00f\x00\x99\x00\x8f\x00\x90\x00²À¦\x00ª\x00\x91\x00³À§\x00«ÀfÀlÀgÀmÀ\x96À\x90À\x97À\x91Ì\xad\x00-\x00´\x00µ\x00\x8e\x00\x14\x00w\x00\x16\x00x\x003\x00gÀ\x9eÀ¢\x00\x9e\x00y\x009\x00k\x01\x00')
+2026-03-08 12:35:12,320 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:12] "[31m[1m\x16\x03\x00\x00«\x01\x00\x00§\x03\x00i­lû \x93\x0f«\x99øÑÜ¥\x8eêvó0ËÍÜtìM\x09÷>¤CEñç\x00\x00\x80\x00\x1d\x00\x1cþÿþþ\x00c\x00e\x00\x11\x00r\x00\x13\x00s\x002\x00@\x00¢\x00t\x008\x00j\x00£ÀBÀVÀCÀW\x00D\x00½À\x80\x00\x87\x00ÃÀ\x81\x00\x12\x00f\x00\x99\x00\x8f\x00\x90\x00²À¦\x00ª\x00\x91\x00³À§\x00«ÀfÀlÀgÀmÀ\x96À\x90À\x97À\x91Ì­\x00-\x00´\x00µ\x00\x8e\x00\x14\x00w\x00\x16\x00x\x003\x00gÀ\x9eÀ¢\x00\x9e\x00y\x009\x00k\x01\x00[0m" 400 -
+2026-03-08 12:35:17,420 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:17] code 400, message Bad request version ('\x007\x00i\x00¡À@ÀTÀAÀU\x00C\x00¼À~\x00\x86\x00ÂÀ\x7f\x00\x0f\x00\x98\x00\x19\x00\x17\x00\x1b\x004\x00l\x00¦\x00:\x01\x00')
+2026-03-08 12:35:17,420 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:17] code 400, message Bad request version ('À#À¬À®À+À')
+2026-03-08 12:35:17,421 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:17] "[31m[1m\x16\x03\x00\x00«\x01\x00\x00§\x03\x00i­m\x05\x94ü*\x19ÄðÈPâ ù\x18v\x1fr\x84È\x82±IBO\x10B#\x10{C\x00\x00\x80\x00m\x00§ÀFÀZÀGÀ[\x00F\x00¿À\x84\x00\x89\x00ÅÀ\x85\x00\x1a\x00\x18\x00\x9bÀ²À°À³À±À\x08À\x09À#À¬À®À+À[0m" 400 -
+2026-03-08 12:35:17,420 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:17] "[31m[1m\x16\x03\x00\x00«\x01\x00\x00§\x03\x00i­m\x00\x86E\x84Â5\x81D£ÜpýiAû<\x13Ë?\x19ºë\x9f¶»â\x07\x10ò\x00\x00\x80À\x9fÀ£\x00\x9fÀDÀRÀEÀS\x00E\x00¾À|\x00\x88\x00ÄÀ}ÌªÌ\x15\x00\x15\x00\x9a\x00\x0b\x00\x0d\x000\x00>\x00¤\x006\x00h\x00¥À>ÀXÀ?ÀY\x00B\x00»À\x82\x00\x85\x00ÁÀ\x83\x00\x0c\x00\x97\x00\x0e\x00\x10\x001\x00?\x00 \x007\x00i\x00¡À@ÀTÀAÀU\x00C\x00¼À~\x00\x86\x00ÂÀ\x7f\x00\x0f\x00\x98\x00\x19\x00\x17\x00\x1b\x004\x00l\x00¦\x00:\x01\x00[0m" 400 -
+2026-03-08 12:35:22,522 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:22] code 400, message Bad request version ('\x00[\x00\\\x00WÀ\x17\x00ZÀ\x18À\x19\x01\x00')
+2026-03-08 12:35:22,523 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:22] code 400, message Bad request syntax ('\x16\x03\x00\x00«\x01\x00\x00§\x03\x00i\xadm')
+2026-03-08 12:35:22,523 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:22] "[31m[1m\x16\x03\x00\x00«\x01\x00\x00§\x03\x00i­m\x05\x8al: ÃÙ\x81ÚÊ*\x0e¡îÏÂï\x1b\x8a±U;\x19¦³_Ú!4\x00\x00\x80À\x14À(À0ÀLÀ`ÀMÀaÀvÀ\x8aÀwÀ\x8bÌ¨Ì\x13À\x10À\x11À\x03\x00JÀ\x04\x00KÀ%À-À\x05\x00LÀ&À.ÀJÀ^ÀKÀ_ÀtÀ\x88ÀuÀ\x89\x00IÀ\x01\x00GÀ\x02\x00H\x00N\x00MÀ\x0dÀ\x0eÀ)À1À\x0fÀ*À2ÀNÀbÀOÀcÀxÀ\x8cÀyÀ\x8dÀ\x0bÀ\x0c\x00[\x00\\\x00WÀ\x17\x00ZÀ\x18À\x19\x01\x00[0m" 400 -
+2026-03-08 12:35:22,524 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:22] "[31m[1m\x16\x03\x00\x00«\x01\x00\x00§\x03\x00i­m[0m" 400 -
+2026-03-08 12:35:22,525 - werkzeug - ERROR - 127.0.0.1 - - [08/Mar/2026 12:35:22] code 400, message Bad request syntax ('\x16\x03\x00\x00¥\x01\x00\x00¡\x03\x00i\xadm')
+2026-03-08 12:35:22,525 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:35:22] "[31m[1m\x16\x03\x00\x00¥\x01\x00\x00¡\x03\x00i­m[0m" 400 -
+2026-03-08 12:35:44,250 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.2.23:5000
+2026-03-08 12:35:44,251 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-08 12:35:44,252 - werkzeug - INFO -  * Restarting with stat
+2026-03-08 12:35:47,988 - werkzeug - WARNING -  * Debugger is active!
+2026-03-08 12:35:47,989 - werkzeug - INFO -  * Debugger PIN: 891-306-092
+2026-03-08 12:37:02,522 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:37:02] "OPTIONS /register HTTP/1.1" 200 -
+2026-03-08 12:37:02,689 - fraud_detection - WARNING - FRAUD DETECTION - Hash: 28bbcfd56d... | Score: 0.396 | Risk: Medium | Reasons: []
+2026-03-08 12:37:02,701 - fraud_detection - INFO - REGISTRATION - Hash: 28bbcfd56d... | Risk: Medium
+2026-03-08 12:37:02,701 - fraud_detection - ERROR - ERROR in Registration: 'bool' object has no attribute 'get'
+Traceback (most recent call last):
+  File "/workspaces/AI-Powered-Synthetic-Identity-Fraud-Detection-with-Tamper-Resistant-Identity-Registry/backend/routes/auth_routes.py", line 204, in register
+    "timestamp": block_data.get('timestamp') if block_data else None
+                 ^^^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'get'
+2026-03-08 12:37:02,703 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:37:02] "[35m[1mPOST /register HTTP/1.1[0m" 500 -
+2026-03-08 12:38:01,178 - werkzeug - INFO -  * Detected change in '/workspaces/AI-Powered-Synthetic-Identity-Fraud-Detection-with-Tamper-Resistant-Identity-Registry/backend/routes/auth_routes.py', reloading
+2026-03-08 12:38:01,807 - werkzeug - INFO -  * Restarting with stat
+2026-03-08 12:38:07,706 - werkzeug - WARNING -  * Debugger is active!
+2026-03-08 12:38:07,734 - werkzeug - INFO -  * Debugger PIN: 891-306-092
+2026-03-08 12:38:17,739 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:38:17] "OPTIONS /register HTTP/1.1" 200 -
+2026-03-08 12:38:17,873 - fraud_detection - INFO - VALIDATION FAILED - Field: duplicate_identity | Error: Identity already exists
+2026-03-08 12:38:17,873 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:38:17] "[31m[1mPOST /register HTTP/1.1[0m" 400 -
+2026-03-08 12:38:27,250 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:38:27] "[31m[1mGET /register HTTP/1.1[0m" 405 -
+2026-03-08 12:39:37,267 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:39:37] "OPTIONS /register HTTP/1.1" 200 -
+2026-03-08 12:39:37,431 - fraud_detection - WARNING - FRAUD DETECTION - Hash: f8107ae66b... | Score: 0.9060000000000001 | Risk: High | Reasons: ['Device reused 1 previous time(s)', 'Connected to Medium risk account via device', 'Connected to Medium risk account via IP']
+2026-03-08 12:39:37,437 - fraud_detection - INFO - REGISTRATION - Hash: f8107ae66b... | Risk: High
+2026-03-08 12:39:37,438 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:39:37] "POST /register HTTP/1.1" 200 -
+2026-03-08 12:58:44,540 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:58:44] "OPTIONS /register HTTP/1.1" 200 -
+2026-03-08 12:58:44,736 - fraud_detection - WARNING - FRAUD DETECTION - Hash: 136baf4030... | Score: 0.42 | Risk: Medium | Reasons: []
+2026-03-08 12:58:44,744 - fraud_detection - INFO - REGISTRATION - Hash: 136baf4030... | Risk: Medium
+2026-03-08 12:58:44,744 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 12:58:44] "POST /register HTTP/1.1" 200 -
+2026-03-08 13:00:31,295 - werkzeug - INFO -  * Detected change in '/workspaces/AI-Powered-Synthetic-Identity-Fraud-Detection-with-Tamper-Resistant-Identity-Registry/backend/routes/auth_routes.py', reloading
+2026-03-08 13:00:32,842 - werkzeug - INFO -  * Restarting with stat
+2026-03-08 13:00:42,721 - werkzeug - WARNING -  * Debugger is active!
+2026-03-08 13:00:42,734 - werkzeug - INFO -  * Debugger PIN: 891-306-092
+2026-03-08 13:02:16,458 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:02:16] "OPTIONS /register HTTP/1.1" 200 -
+2026-03-08 13:02:16,612 - fraud_detection - WARNING - FRAUD DETECTION - Hash: b8f75cb5db... | Score: 0.402 | Risk: Medium | Reasons: []
+2026-03-08 13:02:16,620 - fraud_detection - INFO - REGISTRATION - Hash: b8f75cb5db... | Risk: Medium
+2026-03-08 13:02:16,621 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:02:16] "POST /register HTTP/1.1" 200 -
+2026-03-08 13:03:20,300 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:03:20] "OPTIONS /register HTTP/1.1" 200 -
+2026-03-08 13:03:20,474 - fraud_detection - WARNING - FRAUD DETECTION - Hash: b69d62f76b... | Score: 0.792 | Risk: High | Reasons: ['Device reused 1 previous time(s)', 'Connected to Medium risk account via device', 'Connected to Medium risk account via IP']
+2026-03-08 13:03:20,480 - fraud_detection - INFO - REGISTRATION - Hash: b69d62f76b... | Risk: High
+2026-03-08 13:03:20,480 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:03:20] "POST /register HTTP/1.1" 200 -
+2026-03-08 13:13:03,215 - werkzeug - INFO -  * Detected change in '/workspaces/AI-Powered-Synthetic-Identity-Fraud-Detection-with-Tamper-Resistant-Identity-Registry/backend/routes/auth_routes.py', reloading
+2026-03-08 13:13:04,622 - werkzeug - INFO -  * Restarting with stat
+2026-03-08 13:13:13,609 - werkzeug - WARNING -  * Debugger is active!
+2026-03-08 13:13:13,622 - werkzeug - INFO -  * Debugger PIN: 891-306-092
+2026-03-08 13:16:03,221 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.2.23:5000
+2026-03-08 13:16:03,223 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-08 13:16:03,226 - werkzeug - INFO -  * Restarting with stat
+2026-03-08 13:16:07,336 - werkzeug - WARNING -  * Debugger is active!
+2026-03-08 13:16:07,358 - werkzeug - INFO -  * Debugger PIN: 891-306-092
+2026-03-08 13:16:35,863 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:16:35] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:16:36,135 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:16:36] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 13:16:36,148 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:16:36] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:16:36,288 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:16:36] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 13:20:26,298 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:20:26] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:20:26,582 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:20:26] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:20:26,583 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:20:26] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 13:20:26,823 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:20:26] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 13:22:35,662 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:22:35] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:22:35,866 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:22:35] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:22:38,473 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:22:38] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 13:25:30,651 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:25:30] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:25:30,902 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:25:30] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:25:30,911 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:25:30] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 13:25:31,038 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:25:31] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 13:25:40,161 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:25:40] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:25:40,195 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:25:40] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:25:42,019 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:25:42] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:25:42,109 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:25:42] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:25:42,191 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:25:42] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 13:25:42,388 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:25:42] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 13:29:14,649 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:29:14] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:29:14,858 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:29:14] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:31:24,201 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:31:24] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:31:24,443 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:31:24] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-08 13:31:24,458 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:31:24] "GET /identities HTTP/1.1" 200 -
+2026-03-08 13:31:24,566 - werkzeug - INFO - 127.0.0.1 - - [08/Mar/2026 13:31:24] "GET /validate-chain HTTP/1.1" 200 -

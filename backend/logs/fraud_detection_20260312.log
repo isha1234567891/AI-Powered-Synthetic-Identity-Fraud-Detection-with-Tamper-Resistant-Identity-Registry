@@ -1,0 +1,68 @@
+2026-03-12 08:16:43,713 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.2.90:5000
+2026-03-12 08:16:43,714 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-12 08:16:43,715 - werkzeug - INFO -  * Restarting with stat
+2026-03-12 08:16:47,118 - werkzeug - WARNING -  * Debugger is active!
+2026-03-12 08:16:47,144 - werkzeug - INFO -  * Debugger PIN: 777-134-315
+2026-03-12 08:23:19,363 - werkzeug - INFO -  * Detected change in '/workspaces/AI-Powered-Synthetic-Identity-Fraud-Detection-with-Tamper-Resistant-Identity-Registry/backend/app.py', reloading
+2026-03-12 08:23:19,849 - werkzeug - INFO -  * Restarting with stat
+2026-03-12 08:23:23,766 - werkzeug - WARNING -  * Debugger is active!
+2026-03-12 08:23:23,767 - werkzeug - INFO -  * Debugger PIN: 777-134-315
+2026-03-12 08:23:44,537 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.2.90:5000
+2026-03-12 08:23:44,537 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-12 08:23:44,538 - werkzeug - INFO -  * Restarting with stat
+2026-03-12 08:23:47,623 - werkzeug - WARNING -  * Debugger is active!
+2026-03-12 08:23:47,624 - werkzeug - INFO -  * Debugger PIN: 777-134-315
+2026-03-12 09:33:01,558 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.3.181:5000
+2026-03-12 09:33:01,559 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-12 09:33:01,563 - werkzeug - INFO -  * Restarting with stat
+2026-03-12 09:33:05,049 - werkzeug - WARNING -  * Debugger is active!
+2026-03-12 09:33:05,075 - werkzeug - INFO -  * Debugger PIN: 119-140-310
+2026-03-12 09:56:55,536 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.3.181:5000
+2026-03-12 09:56:55,542 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-12 09:56:55,545 - werkzeug - INFO -  * Restarting with stat
+2026-03-12 09:56:58,431 - werkzeug - WARNING -  * Debugger is active!
+2026-03-12 09:56:58,432 - werkzeug - INFO -  * Debugger PIN: 119-140-310
+2026-03-12 10:23:23,136 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.1.242:5000
+2026-03-12 10:23:23,137 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-12 10:23:23,139 - werkzeug - INFO -  * Restarting with stat
+2026-03-12 10:23:26,323 - werkzeug - WARNING -  * Debugger is active!
+2026-03-12 10:23:26,344 - werkzeug - INFO -  * Debugger PIN: 890-302-492
+2026-03-12 13:49:23,780 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.0.150:5000
+2026-03-12 13:49:23,782 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-12 13:49:23,785 - werkzeug - INFO -  * Restarting with stat
+2026-03-12 13:49:27,060 - werkzeug - WARNING -  * Debugger is active!
+2026-03-12 13:49:27,067 - werkzeug - INFO -  * Debugger PIN: 101-347-646
+2026-03-12 13:49:33,620 - werkzeug - ERROR - 127.0.0.1 - - [12/Mar/2026 13:49:33] code 400, message Bad request version ('k«H\x83²\x9ehIä÷\x06×u')
+2026-03-12 13:49:33,620 - werkzeug - INFO - 127.0.0.1 - - [12/Mar/2026 13:49:33] "[31m[1m\x16\x03\x01\x01\x86\x01\x00\x01\x82\x03\x03¬wwÆÉ¢¾S>\x8e\x0dîÈ\x0e k«H\x83²\x9ehIä÷\x06×u[0m" 400 -
+2026-03-12 14:11:24,533 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.0.150:5000
+2026-03-12 14:11:24,533 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-12 14:11:24,534 - werkzeug - INFO -  * Restarting with stat
+2026-03-12 14:11:27,689 - werkzeug - WARNING -  * Debugger is active!
+2026-03-12 14:11:27,690 - werkzeug - INFO -  * Debugger PIN: 101-347-646
+2026-03-12 14:14:12,199 - werkzeug - ERROR - 127.0.0.1 - - [12/Mar/2026 14:14:12] code 400, message Bad request version ('\x00\x04\x03\x00\x01\x02\x00')
+2026-03-12 14:14:12,199 - werkzeug - INFO - 127.0.0.1 - - [12/Mar/2026 14:14:12] "[31m[1m\x16\x03\x01\x01'\x01\x00\x01#\x03\x03\x9e®\x8d\x81\x82ï\x82Ô9Ü^?ê¦nñð\x8a\x14h¹ÿ\x1fcLvÅävwût þÞA/ø:Þþ\x91;¸(À£\x0b8S\x88§RãQ¨^ {<\x85J9\x8e\x93\x00\x16\x13\x02\x13\x01À,À+À0À/À$À#À(À'\x00ÿ\x01\x00\x00Ä\x00\x00\x00\x0e\x00\x0c\x00\x00\x09localhost\x00\x0b\x00\x04\x03\x00\x01\x02\x00[0m" 400 -
+2026-03-12 14:15:22,230 - werkzeug - INFO - 127.0.0.1 - - [12/Mar/2026 14:15:22] "GET /validate-chain HTTP/1.1" 200 -
+2026-03-12 14:16:26,534 - fraud_detection - INFO - REGISTRATION - Hash: e31e3df995... | Risk: Low
+2026-03-12 14:16:26,535 - werkzeug - INFO - 127.0.0.1 - - [12/Mar/2026 14:16:26] "POST /register HTTP/1.1" 200 -
+2026-03-12 14:17:00,779 - werkzeug - INFO - 127.0.0.1 - - [12/Mar/2026 14:17:00] "GET /validate-chain HTTP/1.1" 200 -
