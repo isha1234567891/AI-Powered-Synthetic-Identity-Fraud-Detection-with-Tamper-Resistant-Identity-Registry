@@ -222,11 +222,11 @@ Synthetic identity fraud is one of the fastest-growing financial crimes, costing
 ## 📸 Screenshots
 
 ### Input Form - Identity Registration
-![Identity Registration Form](./screenshots/input 1.png)
+![Identity Registration Form](./screenshots/input_1.png)
 *User-friendly interface for submitting identity information with real-time validation*
 
 ### Input Form - Transaction Details
-![Transaction Input](./screenshots/input 2.png)
+![Transaction Input](./screenshots/input_2.png)
 *Capture transaction patterns and behavioral data for comprehensive analysis*
 
 ### Fraud Detection Results
@@ -234,7 +234,7 @@ Synthetic identity fraud is one of the fastest-growing financial crimes, costing
 *Detailed risk assessment with SHAP explainability and blockchain verification*
 
 ### Analytics Dashboard & Blockchain Explorer
-![Dashboard and Blockchain](./screenshots/dashboard final.png)
+![Dashboard and Blockchain](./screenshots/dashboard.png)
 *Real-time monitoring and statistics*
 
 ---
