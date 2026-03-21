@@ -95,3 +95,8 @@ Thumbs.db
 # Project specific
 # ------------------------------
 data/registry.json
+
+data/
+*.csv
+*.zip
+models/*.pkl
