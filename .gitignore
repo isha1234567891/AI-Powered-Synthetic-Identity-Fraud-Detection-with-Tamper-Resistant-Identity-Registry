@@ -1,4 +1,6 @@
+# ------------------------------
 # Logs
+# ------------------------------
 logs
 *.log
 npm-debug.log*
@@ -7,42 +9,89 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# ------------------------------
+# Node / Frontend
+# ------------------------------
+node_modules/
+dist/
+dist-ssr/
+build/
 *.local
 
-# Editor directories and files
+# ------------------------------
+# Environment Variables (IMPORTANT)
+# ------------------------------
+.env*
+!.env.example   # allow sample env file
+
+# ------------------------------
+# Python / Backend
+# ------------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# ------------------------------
+# Data & Models (if large)
+# ------------------------------
+data/
+models/
+
+# ------------------------------
+# Database files
+# ------------------------------
+*.db
+*.sqlite
+*.sqlite3
+backend/database/*.db
+
+# ------------------------------
+# Testing / cache
+# ------------------------------
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ------------------------------
+# Editor / IDE files
+# ------------------------------
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Virtual environments
-venv/
-.env
-
-# Data & Models (ONLY if large)
-data/
-models/
-
-# Zip files
-*.zip
-
-# Testing / cache
-.pytest_cache/
-.coverage
-
+# ------------------------------
 # OS files
+# ------------------------------
+.DS_Store
 Thumbs.db
+
+# ------------------------------
+# Zip / artifacts
+# ------------------------------
+*.zip
+*.tar
+*.gz
+
+# ------------------------------
+# Misc
+# ------------------------------
+*.swp
+*.swo
+*~
+
+# ------------------------------
+# Project specific
+# ------------------------------
+data/registry.json

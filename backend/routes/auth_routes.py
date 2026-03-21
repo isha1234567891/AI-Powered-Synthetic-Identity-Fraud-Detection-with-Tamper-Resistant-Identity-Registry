@@ -1,12 +1,8 @@
 from flask import Blueprint, request, jsonify
 from blockchain.registry import Registry
 from services.identity_service import create_identity_hash
-from models.fraud_model import calculate_fraud_details
-from services.risk_engine import assign_risk_level
-from services.feature_engineering import (
-    calculate_identity_details,
-    calculate_risk_propagation
-)
+from models.fraud_model import calculate_fraud_details, get_identity_score, get_propagation_score
+from services.risk_engine import compute_final_score
 from security.validation import (
     sanitize_string,
     validate_email,
@@ -17,49 +13,23 @@ from security.validation import (
     validate_name
 )
 from config.logging_config import log_error, log_fraud_attempt, log_registration, log_validation_error
-import numpy as np
-import pandas as pd
-import os
+import time
 
 # Blueprint MUST be defined before using @auth_bp.route
 auth_bp = Blueprint("auth", __name__)
 registry = Registry()
 
-def generate_synthetic_features():
-    """Load a random transaction from the creditcard dataset for demo purposes.
-    In production, these should come from actual real-time transaction data.
+def build_transaction_data(data):
+    """Extract PaySim transaction fields from request, with safe defaults.
+    oldbalanceDest and newbalanceDest are excluded to avoid data leakage.
     """
-    try:
-        # Load dataset
-        csv_path = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'creditcard.csv')
-        
-        if not os.path.exists(csv_path):
-            raise FileNotFoundError(f"Dataset not found at {csv_path}")
-        
-        df = pd.read_csv(csv_path)
-        
-        # Select random transaction and drop the Class label
-        random_transaction = df.sample(1).drop('Class', axis=1)
-        
-        # Convert to list
-        features = random_transaction.values[0].tolist()
-        
-        return features
-        
-    except FileNotFoundError as e:
-        log_error("CSV Loading", e)
-        # Fallback: Generate basic features
-        features = [0.0] * 30
-        features[0] = np.random.uniform(0, 172792)  # Time
-        for i in range(1, 29):  # V1-V28
-            features[i] = np.random.normal(0, 1)
-        features[29] = np.random.uniform(0, 500)  # Amount
-        return features
-        
-    except Exception as e:
-        log_error("Feature Generation", e)
-        # Return safe defaults
-        return [0.0] * 30
+    return {
+        "type": data.get("transaction_type", "PAYMENT"),
+        "amount": float(data.get("amount", 0)),
+        "oldbalanceOrg": float(data.get("oldbalanceOrg", 0)),
+        "newbalanceOrig": float(data.get("newbalanceOrig", 0)),
+        "recipient_id": data.get("recipient_id", ""),
+    }
 
 @auth_bp.route("/register", methods=["POST"])
 def register():
@@ -77,7 +47,8 @@ def register():
         email = data.get("email")
         device_id = data.get("device_id")
         ip_address = data.get("ip_address")
-        transaction_features = data.get("transaction_features")
+        # user_id maps to nameOrig in PaySim — fallback to name-derived ID if not provided
+        user_id = data.get("user_id") or (name.replace(" ", "").upper() if name else "")
 
         # Check required fields
         if not name or not pan or not phone or not email or not device_id or not ip_address:
@@ -130,54 +101,32 @@ def register():
         # -------------------------------
         # 1️⃣ ML Transaction Fraud Score
         # -------------------------------
-        # Validate or generate transaction features
-        if transaction_features:
-            if not isinstance(transaction_features, list) or len(transaction_features) != 30:
-                return jsonify({"message": "transaction_features must be a list of 30 numeric values"}), 400
-            try:
-                transaction_features = [float(x) for x in transaction_features]
-            except (ValueError, TypeError):
-                return jsonify({"message": "transaction_features must contain numeric values"}), 400
-        else:
-            # Fallback: Generate realistic synthetic features for demo
-            # In production, this should come from actual transaction data
-            transaction_features = generate_synthetic_features()
-        
-        ml_score, ml_explanation = calculate_fraud_details(transaction_features)
+        transaction_data = build_transaction_data(data)
+        ml_score, ml_explanation = calculate_fraud_details(transaction_data)
 
         # -------------------------------
-        # 2️⃣ Identity-Level Risk Score
+        # 2️⃣ Identity Score (user behavior)
         # -------------------------------
-        identity_score, identity_reasons = calculate_identity_details(
-            name, pan, phone, email, device_id, ip_address
-        )
+        identity_score = get_identity_score(user_id)
 
         # -------------------------------
-        # 3️⃣ Hybrid Base Score
+        # 3️⃣ Propagation Score (network risk)
         # -------------------------------
-        base_score = round(0.6 * ml_score + 0.4 * identity_score, 4)
+        recipient_id = data.get("recipient_id", "")
+        propagation_score = get_propagation_score(user_id, recipient_id)
 
         # -------------------------------
-        # 4️⃣ Risk Propagation
+        # 4️⃣ Final Score
         # -------------------------------
-        from services.feature_engineering import calculate_risk_propagation
-
-        propagation_penalty, propagation_info = calculate_risk_propagation(
-            device_id, ip_address
-        )
-
-        final_score = min(base_score + propagation_penalty, 1)
-        risk_level = assign_risk_level(final_score)
+        final_score, risk_level = compute_final_score(ml_score, identity_score, propagation_score)
 
         # Log fraud attempts
         if final_score >= 0.3:
-            all_reasons = identity_reasons + propagation_info.get('reasons', [])
-            log_fraud_attempt(identity_hash, final_score, risk_level, all_reasons)
+            log_fraud_attempt(identity_hash, final_score, risk_level, ml_explanation)
 
         # -------------------------------
-        # 5️⃣ NOW Store In Registry
+        # 5️⃣ Store In Registry
         # -------------------------------
-        import time
         success = registry.add_identity(
             identity_hash,
             pan,
@@ -199,13 +148,11 @@ def register():
             "message": "Identity registered successfully",
             "identity_hash": identity_hash,
             "risk_level": risk_level,
-            "fraud_score": final_score * 100,
-            "ml_fraud_probability": 1 - ml_score,
-            "identity_score": identity_score * 100,
-            "risk_propagation_penalty": abs(propagation_penalty * 100),
-            "shap_explanation": ml_explanation,
-            "identity_reasons": identity_reasons,
-            "network_reasons": propagation_info.get('reasons', []),
+            "fraud_score": round(final_score * 100, 2),
+            "ml_fraud_probability": round(ml_score * 100, 2),
+            "identity_score": round(identity_score * 100, 2),
+            "propagation_score": round(propagation_score * 100, 2),
+            "ml_explanation": ml_explanation,
             "block_index": len(registry.chain),
             "timestamp": time.strftime('%Y-%m-%dT%H:%M:%S')
         })

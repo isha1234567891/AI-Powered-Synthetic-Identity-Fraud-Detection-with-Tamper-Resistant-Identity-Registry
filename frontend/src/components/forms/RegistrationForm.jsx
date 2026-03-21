@@ -13,7 +13,10 @@ import {
   validateIP,
   validateDeviceId,
   validateName,
-  validateTransactionFeatures
+  validateAmount,
+  validateBalance,
+  validateTransactionType,
+  validateRecipientId
 } from '../../utils/validation';
 
 const RegistrationForm = ({ onSuccess }) => {
@@ -27,34 +30,41 @@ const RegistrationForm = ({ onSuccess }) => {
     pan: '',
     device_id: '',
     ip_address: '',
-    transaction_features: Array(30).fill(0)
+    // PaySim transaction fields — names match backend exactly
+    user_id: '',           // maps to nameOrig in PaySim
+    recipient_id: '',      // maps to nameDest in PaySim
+    transaction_type: 'PAYMENT',
+    amount: '',
+    oldbalanceOrg: '',
+    newbalanceOrig: ''
   };
 
   const validateForm = (values) => {
     const errors = {};
-    
-    if (!validateName(values.name)) {
+
+    if (!validateName(values.name))
       errors.name = 'Name must be at least 2 characters';
-    }
-    if (!validateEmail(values.email)) {
+    if (!validateEmail(values.email))
       errors.email = 'Invalid email format';
-    }
-    if (!validatePhone(values.phone)) {
+    if (!validatePhone(values.phone))
       errors.phone = 'Phone must be exactly 10 digits';
-    }
-    if (!validatePAN(values.pan)) {
+    if (!validatePAN(values.pan))
       errors.pan = 'PAN must be exactly 10 alphanumeric characters';
-    }
-    if (!validateDeviceId(values.device_id)) {
+    if (!validateDeviceId(values.device_id))
       errors.device_id = 'Invalid device ID format';
-    }
-    if (!validateIP(values.ip_address)) {
+    if (!validateIP(values.ip_address))
       errors.ip_address = 'Invalid IP address format';
-    }
-    if (!validateTransactionFeatures(values.transaction_features)) {
-      errors.transaction_features = 'Must provide exactly 30 numeric values';
-    }
-    
+    if (!validateAmount(values.amount))
+      errors.amount = 'Amount must be a non-negative number';
+    if (!validateBalance(values.oldbalanceOrg))
+      errors.oldbalanceOrg = 'Opening balance must be a non-negative number';
+    if (!validateBalance(values.newbalanceOrig))
+      errors.newbalanceOrig = 'Closing balance must be a non-negative number';
+    if (!validateTransactionType(values.transaction_type))
+      errors.transaction_type = 'Invalid transaction type';
+    if (!validateRecipientId(values.recipient_id))
+      errors.recipient_id = 'Recipient ID must be alphanumeric (3-20 characters)';
+
     return errors;
   };
 
@@ -65,7 +75,7 @@ const RegistrationForm = ({ onSuccess }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!validate()) {
       setError('Please fix all validation errors');
       return;
@@ -74,7 +84,23 @@ const RegistrationForm = ({ onSuccess }) => {
     setLoading(true);
     setError(null);
 
-    const result = await registerIdentity(values);
+    // Build payload matching backend field names exactly
+    const payload = {
+      name: values.name,
+      email: values.email,
+      phone: values.phone,
+      pan: values.pan,
+      device_id: values.device_id,
+      ip_address: values.ip_address,
+      user_id: values.user_id || values.name.replace(/\s+/g, '').toUpperCase(),
+      recipient_id: values.recipient_id || '',
+      transaction_type: values.transaction_type,
+      amount: parseFloat(values.amount),
+      oldbalanceOrg: parseFloat(values.oldbalanceOrg),
+      newbalanceOrig: parseFloat(values.newbalanceOrig)
+    };
+
+    const result = await registerIdentity(payload);
 
     setLoading(false);
 
@@ -94,9 +120,7 @@ const RegistrationForm = ({ onSuccess }) => {
     border: '1px solid #E5E7EB'
   };
 
-  const sectionStyle = {
-    marginBottom: '2rem'
-  };
+  const sectionStyle = { marginBottom: '2rem' };
 
   const sectionTitleStyle = {
     fontSize: '1.125rem',
@@ -113,9 +137,7 @@ const RegistrationForm = ({ onSuccess }) => {
     marginTop: '2rem'
   };
 
-  if (loading) {
-    return <Loader text="Analyzing identity for fraud..." />;
-  }
+  if (loading) return <Loader text="Analyzing identity for fraud..." />;
 
   return (
     <form onSubmit={handleSubmit} style={formStyle}>
@@ -161,7 +183,7 @@ const RegistrationForm = ({ onSuccess }) => {
           onChange={handleChange}
           onBlur={handleBlur}
           error={touched.pan && errors.pan}
-          placeholder="ABCDE1234F (10 characters)"
+          placeholder="ABCDE1234F"
           required
         />
       </div>
@@ -191,10 +213,31 @@ const RegistrationForm = ({ onSuccess }) => {
       </div>
 
       <div style={sectionStyle}>
-        <h3 style={sectionTitleStyle}>Transaction Features</h3>
-        <TransactionInput
-          value={values.transaction_features}
+        <h3 style={sectionTitleStyle}>Transaction Details</h3>
+        <FormField
+          label="User ID (nameOrig)"
+          name="user_id"
+          value={values.user_id}
           onChange={handleChange}
+          onBlur={handleBlur}
+          error={touched.user_id && errors.user_id}
+          placeholder="e.g. C1231006815 (leave blank to auto-generate)"
+        />
+        <FormField
+          label="Recipient ID (nameDest)"
+          name="recipient_id"
+          value={values.recipient_id}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={touched.recipient_id && errors.recipient_id}
+          placeholder="e.g. C1305486145 (optional - who receives the money)"
+        />
+        <TransactionInput
+          values={values}
+          errors={errors}
+          touched={touched}
+          handleChange={handleChange}
+          handleBlur={handleBlur}
         />
       </div>
 

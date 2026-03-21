@@ -1,46 +1,26 @@
-// Email validation
-export const validateEmail = (email) => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-};
+export const validateName = (name) => name && name.trim().length >= 2;
 
-// Phone validation (10 digits)
-export const validatePhone = (phone) => {
-  const phoneRegex = /^\d{10}$/;
-  return phoneRegex.test(String(phone).trim());
-};
+export const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-// PAN validation (exactly 10 alphanumeric characters)
-export const validatePAN = (pan) => {
-  const trimmed = String(pan).trim();
-  return trimmed && trimmed.length === 10 && /^[A-Za-z0-9]{10}$/.test(trimmed);
-};
+export const validatePhone = (phone) => /^\d{10}$/.test(phone);
 
-// IP address validation
-export const validateIP = (ip) => {
-  const ipRegex = /^(\d{1,3}\.){3}\d{1,3}$/;
-  if (!ipRegex.test(ip)) return false;
-  
-  const parts = ip.split('.');
-  return parts.every(part => {
-    const num = parseInt(part, 10);
-    return num >= 0 && num <= 255;
-  });
-};
+export const validatePAN = (pan) => /^[A-Z0-9]{10}$/.test(pan?.toUpperCase());
 
-// Device ID validation
-export const validateDeviceId = (deviceId) => {
-  return deviceId && /^[A-Za-z0-9_-]+$/.test(deviceId);
-};
+export const validateDeviceId = (deviceId) => deviceId && deviceId.trim().length >= 3;
 
-// Name validation
-export const validateName = (name) => {
-  return name && String(name).trim().length >= 2;
-};
+export const validateIP = (ip) =>
+  /^(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$/.test(ip);
 
-// Transaction features validation
-export const validateTransactionFeatures = (features) => {
-  if (!Array.isArray(features)) return false;
-  if (features.length !== 30) return false;
-  return features.every(f => typeof f === 'number' && !isNaN(f));
+export const validateAmount = (amount) => !isNaN(amount) && parseFloat(amount) >= 0;
+
+export const validateBalance = (balance) => !isNaN(balance) && parseFloat(balance) >= 0;
+
+export const validateTransactionType = (type) =>
+  ['PAYMENT', 'TRANSFER', 'CASH_OUT', 'CASH_IN', 'DEBIT'].includes(type);
+
+export const validateRecipientId = (recipientId) => {
+  // Optional field - if empty, it's valid
+  if (!recipientId || recipientId.trim() === '') return true;
+  // If provided, must be alphanumeric and reasonable length (3-20 chars)
+  return /^[A-Z0-9]{3,20}$/i.test(recipientId.trim());
 };
