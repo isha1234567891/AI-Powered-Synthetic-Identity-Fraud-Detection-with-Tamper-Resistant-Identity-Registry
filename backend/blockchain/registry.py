@@ -58,4 +58,4 @@ class Registry:
             return success
         except Exception as e:
             print(f"Error adding identity to registry: {e}")
-            return False  
+            return False

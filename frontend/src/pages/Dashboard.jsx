@@ -6,45 +6,60 @@ import Alert from '../components/common/Alert';
 import RiskChart from '../components/dashboard/RiskChart';
 import RecentActivity from '../components/dashboard/RecentActivity';
 import { useNavigate } from 'react-router-dom';
-import { getIdentities, validateBlockchain } from '../services/api';
+import { getAllUsers, getAllTransactions, validateBlockchain } from '../services/api';
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [stats, setStats] = useState({
-    totalIdentities: 0,
-    fraudRate: 0,
+    totalUsers: 0,
+    verifiedUsers: 0,
+    totalTransactions: 0,
+    approvalRate: 0,
     blockchainBlocks: 0,
     chainValid: null
   });
   const [riskData, setRiskData] = useState({ Low: 0, Medium: 0, High: 0, Critical: 0 });
-  const [recentIdentities, setRecentIdentities] = useState([]);
+  const [recentTransactions, setRecentTransactions] = useState([]);
 
   const fetchData = async () => {
     setLoading(true);
     setError(null);
 
-    // Fetch identities
-    const identitiesResult = await getIdentities();
-    
-    if (identitiesResult.success) {
-      const data = identitiesResult.data;
-      setRiskData(data.risk_distribution);
-      setRecentIdentities(data.identities.reverse().slice(0, 5)); // Top 5
+    // Fetch users
+    const usersResult = await getAllUsers();
+    if (usersResult.success) {
+      const userData = usersResult.data;
+      setStats(prev => ({
+        ...prev,
+        totalUsers: userData.statistics.total,
+        verifiedUsers: userData.statistics.verified
+      }));
+    } else {
+      setError(usersResult.error);
+    }
+
+    // Fetch transactions
+    const transactionsResult = await getAllTransactions(10);
+    if (transactionsResult.success) {
+      const txData = transactionsResult.data;
+      setRecentTransactions(txData.transactions);
       
-      // Calculate fraud rate (High + Critical)
-      const fraudCount = (data.risk_distribution.High || 0) + (data.risk_distribution.Critical || 0);
-      const fraudRate = data.total_count > 0 ? ((fraudCount / data.total_count) * 100).toFixed(1) : 0;
+      // Calculate risk distribution from transactions
+      const riskDist = { Low: 0, Medium: 0, High: 0, Critical: 0 };
+      txData.transactions.forEach(tx => {
+        if (tx.risk_level in riskDist) {
+          riskDist[tx.risk_level]++;
+        }
+      });
+      setRiskData(riskDist);
       
       setStats(prev => ({
         ...prev,
-        totalIdentities: data.total_count,
-        fraudRate: fraudRate,
-        blockchainBlocks: data.total_count
+        totalTransactions: txData.statistics.total,
+        approvalRate: txData.statistics.approval_rate
       }));
-    } else {
-      setError(identitiesResult.error);
     }
 
     // Validate blockchain
@@ -52,6 +67,7 @@ const Dashboard = () => {
     if (chainResult.success) {
       setStats(prev => ({
         ...prev,
+        blockchainBlocks: chainResult.data.chain_length,
         chainValid: chainResult.data.valid
       }));
     }
@@ -78,7 +94,7 @@ const Dashboard = () => {
 
   const statsStyle = {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
     gap: '1.5rem',
     marginBottom: '2rem'
   };
@@ -102,6 +118,23 @@ const Dashboard = () => {
     letterSpacing: '0.05em'
   };
 
+  const buttonGroupStyle = {
+    display: 'flex',
+    gap: '1rem'
+  };
+
+  const transactionListStyle = {
+    marginTop: '2rem'
+  };
+
+  const transactionItemStyle = {
+    padding: '1rem',
+    borderBottom: '1px solid #E5E7EB',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  };
+
   if (loading) {
     return <Loader text="Loading dashboard..." />;
   }
@@ -110,9 +143,14 @@ const Dashboard = () => {
     <div>
       <div style={headerStyle}>
         <h1 style={titleStyle}>Dashboard</h1>
-        <Button onClick={() => navigate('/register')}>
-          🔍 Analyze New Identity
-        </Button>
+        <div style={buttonGroupStyle}>
+          <Button onClick={() => navigate('/registration')}>
+            👤 Register User
+          </Button>
+          <Button onClick={() => navigate('/transaction')} variant="secondary">
+            💳 New Transaction
+          </Button>
+        </div>
       </div>
 
       {error && <Alert type="error" message={error} onClose={() => setError(null)} />}
@@ -120,16 +158,28 @@ const Dashboard = () => {
       <div style={statsStyle}>
         <Card>
           <div style={statCardStyle}>
-            <div style={statValueStyle()}>{stats.totalIdentities}</div>
-            <div style={statLabelStyle}>Total Identities</div>
+            <div style={statValueStyle()}>{stats.totalUsers}</div>
+            <div style={statLabelStyle}>Total Users</div>
           </div>
         </Card>
         <Card>
           <div style={statCardStyle}>
-            <div style={statValueStyle(stats.fraudRate > 20 ? '#EF4444' : '#F59E0B')}>
-              {stats.fraudRate}%
+            <div style={statValueStyle('#10B981')}>{stats.verifiedUsers}</div>
+            <div style={statLabelStyle}>Verified Users</div>
+          </div>
+        </Card>
+        <Card>
+          <div style={statCardStyle}>
+            <div style={statValueStyle()}>{stats.totalTransactions}</div>
+            <div style={statLabelStyle}>Total Transactions</div>
+          </div>
+        </Card>
+        <Card>
+          <div style={statCardStyle}>
+            <div style={statValueStyle(stats.approvalRate > 80 ? '#10B981' : '#F59E0B')}>
+              {stats.approvalRate}%
             </div>
-            <div style={statLabelStyle}>Fraud Rate</div>
+            <div style={statLabelStyle}>Approval Rate</div>
           </div>
         </Card>
         <Card>
@@ -150,7 +200,37 @@ const Dashboard = () => {
 
       <div style={{ display: 'grid', gap: '1.5rem' }}>
         <RiskChart data={riskData} />
-        <RecentActivity identities={recentIdentities} />
+        
+        {recentTransactions.length > 0 && (
+          <Card title="Recent Transactions">
+            <div style={transactionListStyle}>
+              {recentTransactions.map((tx, idx) => (
+                <div key={idx} style={transactionItemStyle}>
+                  <div>
+                    <div style={{ fontWeight: '600', marginBottom: '0.25rem' }}>
+                      {tx.transaction_id}
+                    </div>
+                    <div style={{ fontSize: '0.875rem', color: '#6B7280' }}>
+                      {tx.transaction_type} - ${tx.amount.toFixed(2)}
+                    </div>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{
+                      fontWeight: '600',
+                      color: tx.status === 'approved' ? '#10B981' : 
+                             tx.status === 'review' ? '#F59E0B' : '#EF4444'
+                    }}>
+                      {tx.status.toUpperCase()}
+                    </div>
+                    <div style={{ fontSize: '0.875rem', color: '#6B7280' }}>
+                      Risk: {tx.risk_level}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Card>
+        )}
       </div>
     </div>
   );

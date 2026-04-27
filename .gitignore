@@ -34,9 +34,11 @@ __pycache__/
 *.py[cod]
 
 # Virtual environments
+venv310/
 venv/
-env/
-.venv/
+.env
+__pycache__/
+*.db
 
 # ------------------------------
 # Data & Models (if large)

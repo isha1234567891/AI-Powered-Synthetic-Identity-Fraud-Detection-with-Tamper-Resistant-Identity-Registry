@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import FormField from './FormField';
-import TransactionInput from './TransactionInput';
 import Button from '../common/Button';
 import Alert from '../common/Alert';
 import Loader from '../common/Loader';
@@ -11,12 +10,7 @@ import {
   validatePhone,
   validatePAN,
   validateIP,
-  validateDeviceId,
-  validateName,
-  validateAmount,
-  validateBalance,
-  validateTransactionType,
-  validateRecipientId
+  validateName
 } from '../../utils/validation';
 
 const RegistrationForm = ({ onSuccess }) => {
@@ -28,15 +22,7 @@ const RegistrationForm = ({ onSuccess }) => {
     email: '',
     phone: '',
     pan: '',
-    device_id: '',
-    ip_address: '',
-    // PaySim transaction fields — names match backend exactly
-    user_id: '',           // maps to nameOrig in PaySim
-    recipient_id: '',      // maps to nameDest in PaySim
-    transaction_type: 'PAYMENT',
-    amount: '',
-    oldbalanceOrg: '',
-    newbalanceOrig: ''
+    ip_address: ''
   };
 
   const validateForm = (values) => {
@@ -50,20 +36,8 @@ const RegistrationForm = ({ onSuccess }) => {
       errors.phone = 'Phone must be exactly 10 digits';
     if (!validatePAN(values.pan))
       errors.pan = 'PAN must be exactly 10 alphanumeric characters';
-    if (!validateDeviceId(values.device_id))
-      errors.device_id = 'Invalid device ID format';
     if (!validateIP(values.ip_address))
-      errors.ip_address = 'Invalid IP address format';
-    if (!validateAmount(values.amount))
-      errors.amount = 'Amount must be a non-negative number';
-    if (!validateBalance(values.oldbalanceOrg))
-      errors.oldbalanceOrg = 'Opening balance must be a non-negative number';
-    if (!validateBalance(values.newbalanceOrig))
-      errors.newbalanceOrig = 'Closing balance must be a non-negative number';
-    if (!validateTransactionType(values.transaction_type))
-      errors.transaction_type = 'Invalid transaction type';
-    if (!validateRecipientId(values.recipient_id))
-      errors.recipient_id = 'Recipient ID must be alphanumeric (3-20 characters)';
+      errors.ip_address = 'Invalid IP address format (e.g., 192.168.1.1)';
 
     return errors;
   };
@@ -84,20 +58,13 @@ const RegistrationForm = ({ onSuccess }) => {
     setLoading(true);
     setError(null);
 
-    // Build payload matching backend field names exactly
+    // Build payload - only identity verification fields
     const payload = {
       name: values.name,
       email: values.email,
       phone: values.phone,
       pan: values.pan,
-      device_id: values.device_id,
-      ip_address: values.ip_address,
-      user_id: values.user_id || values.name.replace(/\s+/g, '').toUpperCase(),
-      recipient_id: values.recipient_id || '',
-      transaction_type: values.transaction_type,
-      amount: parseFloat(values.amount),
-      oldbalanceOrg: parseFloat(values.oldbalanceOrg),
-      newbalanceOrig: parseFloat(values.newbalanceOrig)
+      ip_address: values.ip_address
     };
 
     const result = await registerIdentity(payload);
@@ -186,20 +153,6 @@ const RegistrationForm = ({ onSuccess }) => {
           placeholder="ABCDE1234F"
           required
         />
-      </div>
-
-      <div style={sectionStyle}>
-        <h3 style={sectionTitleStyle}>Device Information</h3>
-        <FormField
-          label="Device ID"
-          name="device_id"
-          value={values.device_id}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={touched.device_id && errors.device_id}
-          placeholder="device_12345"
-          required
-        />
         <FormField
           label="IP Address"
           name="ip_address"
@@ -207,43 +160,14 @@ const RegistrationForm = ({ onSuccess }) => {
           onChange={handleChange}
           onBlur={handleBlur}
           error={touched.ip_address && errors.ip_address}
-          placeholder="192.168.1.1"
+          placeholder="192.168.1.1 or 10.0.0.1"
           required
-        />
-      </div>
-
-      <div style={sectionStyle}>
-        <h3 style={sectionTitleStyle}>Transaction Details</h3>
-        <FormField
-          label="User ID (nameOrig)"
-          name="user_id"
-          value={values.user_id}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={touched.user_id && errors.user_id}
-          placeholder="e.g. C1231006815 (leave blank to auto-generate)"
-        />
-        <FormField
-          label="Recipient ID (nameDest)"
-          name="recipient_id"
-          value={values.recipient_id}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={touched.recipient_id && errors.recipient_id}
-          placeholder="e.g. C1305486145 (optional - who receives the money)"
-        />
-        <TransactionInput
-          values={values}
-          errors={errors}
-          touched={touched}
-          handleChange={handleChange}
-          handleBlur={handleBlur}
         />
       </div>
 
       <div style={buttonGroupStyle}>
         <Button type="submit" fullWidth>
-          Analyze for Fraud
+          Register Account
         </Button>
         <Button type="button" variant="secondary" onClick={reset}>
           Reset Form
@@ -254,3 +178,13 @@ const RegistrationForm = ({ onSuccess }) => {
 };
 
 export default RegistrationForm;
+
+
+
+
+
+
+
+
+
+

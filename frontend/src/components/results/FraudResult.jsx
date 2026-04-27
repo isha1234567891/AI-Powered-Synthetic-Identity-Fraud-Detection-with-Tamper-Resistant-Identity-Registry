@@ -142,3 +142,4 @@ const FraudResult = ({ result, onNewAnalysis }) => {
 };
 
 export default FraudResult;
+

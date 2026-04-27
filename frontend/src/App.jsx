@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Dashboard from './pages/Dashboard';
+import Registration from './pages/Registration';
+import Transaction from './pages/Transaction';
 import Register from './pages/Register';
 import Blockchain from './pages/Blockchain';
 import './App.css';
@@ -30,6 +32,8 @@ function App() {
         <main style={mainStyle}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
+            <Route path="/registration" element={<Registration />} />
+            <Route path="/transaction" element={<Transaction />} />
             <Route path="/register" element={<Register />} />
             <Route path="/blockchain" element={<Blockchain />} />
           </Routes>

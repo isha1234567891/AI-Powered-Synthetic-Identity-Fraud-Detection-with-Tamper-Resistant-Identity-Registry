@@ -55,7 +55,13 @@ const Navbar = () => {
             <Link to="/" style={linkStyle('/')}>Dashboard</Link>
           </li>
           <li>
-            <Link to="/register" style={linkStyle('/register')}>Analyze</Link>
+            <Link to="/registration" style={linkStyle('/registration')}>Register User</Link>
+          </li>
+          <li>
+            <Link to="/transaction" style={linkStyle('/transaction')}>Transaction</Link>
+          </li>
+          <li>
+            <Link to="/register" style={linkStyle('/register')}>Test Analysis</Link>
           </li>
           <li>
             <Link to="/blockchain" style={linkStyle('/blockchain')}>Blockchain</Link>

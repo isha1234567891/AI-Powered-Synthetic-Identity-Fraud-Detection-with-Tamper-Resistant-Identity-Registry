@@ -9,3 +9,13 @@ email-validator==2.1.0
 pytest==7.4.0
 pytest-flask==1.2.0
 pytest-cov==4.1.0
+
+# ── Face Verification Module ──────────────────────────────────────────────────
+# Uses DeepFace (Facenet model) + opencv for face detection and embeddings.
+# Works on Python 3.13. No cmake, no dlib, no compilation required.
+#
+# Install:
+#   pip install deepface opencv-python Pillow
+Pillow>=9.5.0
+opencv-python>=4.8.0
+deepface>=0.0.93
